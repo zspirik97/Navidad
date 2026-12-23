@@ -348,7 +348,7 @@ document.getElementById("bosque").innerHTML=pinos+'<path fill="#e8f1f5" d="M0 26
 <script>
 (() => {
   const apertura = new Date(2026, 11, 25, 0, 0, 0);
-  const prueba = false
+  const prueba = location.search.includes("probar")
   const partes = [document.querySelector("main"), document.querySelector("header")];
   partes.forEach(x => { x.inert = true; x.style.visibility = "hidden"; });
   document.body.classList.add("fijo");
@@ -469,6 +469,20 @@ document.getElementById("bosque").innerHTML=pinos+'<path fill="#e8f1f5" d="M0 26
 })();
 </script>
 <!-- FIN BAJADA MÁGICA -->
+
+<!-- INICIO VISTA PREVIA (borrar antes de enviar) -->
+<script>
+(() => {
+  const b = document.createElement("button");
+  b.className = "btn";
+  b.textContent = "Vista previa del día 25 👀";
+  b.onclick = () => { meta = new Date(); contar(); $("entrar").click(); };
+  $("bloqueo").appendChild(b);
+})();
+</script>
+<!-- FIN VISTA PREVIA -->
+
+  
 <!-- INICIO GRAN FINAL -->
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
