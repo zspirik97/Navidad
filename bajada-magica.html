@@ -1,0 +1,63 @@
+<!-- INICIO BAJADA MÁGICA -->
+<script>
+(() => {
+  let animacion;
+  const raiz = document.documentElement;
+  const estrella = document.createElement("div");
+  estrella.textContent = "✦";
+  estrella.style.cssText = "position:fixed;z-index:65;font-size:38px;color:#ffe7a4;text-shadow:0 0 18px #ffe7a4,0 0 40px #e8c982;pointer-events:none;display:none";
+  document.body.appendChild(estrella);
+
+  function parar(){
+    cancelAnimationFrame(animacion);
+    estrella.style.display = "none";
+    raiz.style.scrollBehavior = "";
+  }
+  function viajar(destino){
+    parar();
+    const inicio = window.scrollY, salida = performance.now();
+    let ultima = 0;
+    raiz.style.scrollBehavior = "auto";
+    estrella.style.display = "block";
+    function paso(ahora){
+      const p = Math.min(1, (ahora - salida) / 2400);
+      const suave = p < .5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3)/2;
+      window.scrollTo(0, inicio + (destino - inicio)*suave);
+      const x = innerWidth/2 + Math.sin(p*Math.PI*4) * innerWidth*.28;
+      const y = innerHeight * (destino > inicio ? .1 + p*.8 : .9 - p*.8);
+      estrella.style.left = x + "px";
+      estrella.style.top = y + "px";
+      estrella.style.transform = `rotate(${p*720}deg)`;
+      if(ahora - ultima > 45){
+        ultima = ahora;
+        const s = document.createElement("span");
+        s.className = "chispa"; s.textContent = "✦";
+        s.style.left = x + "px"; s.style.top = y + "px";
+        s.style.setProperty("--dx", (Math.random()*60 - 30) + "px");
+        s.style.setProperty("--dy", (Math.random()*60 - 10) + "px");
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 800);
+      }
+      if(p < 1) animacion = requestAnimationFrame(paso);
+      else parar();
+    }
+    animacion = requestAnimationFrame(paso);
+  }
+  const posicion = el => el.getBoundingClientRect().top + window.scrollY;
+
+  // Botones que bajan
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    viajar(posicion(document.querySelector(a.getAttribute("href"))));
+  }));
+  // Al cerrar la carta, hacia los regalos
+  const regalos = document.getElementById("regalos").parentElement;
+  regalos.scrollIntoView = () => viajar(posicion(regalos));
+  // Volver a vivir la magia
+  document.querySelectorAll('button[onclick*="scrollTo"]').forEach(b => b.onclick = () => viajar(0));
+  // Si la persona mueve la página, se detiene
+  addEventListener("wheel", parar, {passive:true});
+  addEventListener("touchstart", parar, {passive:true});
+})();
+</script>
+<!-- FIN BAJADA MÁGICA -->

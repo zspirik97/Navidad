@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una Navidad para Nicky ✨</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;600&display=swap');
+:root{--gold:#e8c982;--gold2:#f8e8b8;--cream:#fff6e5;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#061713;color:var(--cream);font-family:'DM Sans',Arial,sans-serif;text-align:center;overflow-x:hidden}
+body.fijo{overflow:hidden}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+header{position:fixed;z-index:30;top:0;left:0;right:0;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.2em;color:var(--gold2)}
+.redondo{border:1px solid #e8c98255;background:#071b16cc;color:var(--gold2);border-radius:50%;width:38px;height:38px;margin-left:8px;cursor:pointer}
+.redondo[aria-pressed=true]{background:var(--gold);color:#14261c}
+section{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 20px 50px;background:radial-gradient(ellipse at 50% 45%,#1a4d39,#061713 75%)}
+h1,h2,h3{font-family:var(--serif);font-weight:300;margin:8px 0 18px}
+h1{font-size:clamp(58px,11vw,130px);line-height:.9}
+h2{font-size:clamp(42px,7vw,76px);line-height:1}
+h1 span,h2 em{display:block;color:var(--gold2);font-style:italic}
+.kicker{font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}
+.copy{max-width:620px;font:20px/1.65 var(--serif);white-space:pre-line}
+.btn{border:1px solid var(--gold);background:#05191366;color:var(--cream);padding:15px 24px;margin-top:18px;text-transform:uppercase;letter-spacing:.18em;font-size:10px;cursor:pointer}
+.btn:hover{background:var(--gold);color:#14261c}
+.cuenta{display:flex;gap:10px}
+.cuenta div{width:72px;padding:12px 4px;border:1px solid #e8c98255;font-size:9px;letter-spacing:.15em}
+.cuenta strong{display:block;font:400 36px var(--serif);color:var(--gold2)}
+.sobre{font-size:clamp(130px,35vw,220px);background:none;border:0;cursor:pointer;transition:transform .4s;filter:drop-shadow(0 20px 25px #0008)}
+.sobre:hover{transform:scale(1.07) rotate(-3deg)}
+.regalos{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:850px}
+.regalo{width:240px;padding:24px 14px;border:1px solid #e8c9824d;background:#ffffff0a;color:var(--cream);cursor:pointer;transition:transform .3s}
+.regalo:hover{transform:translateY(-8px)}
+.regalo.abierto{border-color:var(--gold);background:#e8c98222}
+.regalo b{display:block;font-size:46px}
+.regalo span{display:block;font:28px var(--serif);color:var(--gold2)}
+.capa{position:fixed;inset:0;z-index:70;background:#010a08ee;display:none;align-items:center;justify-content:center;padding:20px}
+.capa.ver{display:flex}
+.papel{width:min(640px,100%);max-height:84svh;overflow:auto;background:#fff2d9;color:#5d432c;padding:35px 26px;box-shadow:0 25px 90px #000}
+.papel h3{font-size:38px;color:#873644}
+.papel p{font:19px/1.8 var(--serif);white-space:pre-line}
+.papel .btn{background:#873644;border:0;color:#fff4df}
+.chispa{position:fixed;z-index:75;pointer-events:none;color:#ffe7a4;animation:chispa .8s ease-out forwards}
+@keyframes chispa{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+
+/* ===== DECORACIÓN ===== */
+body{background:linear-gradient(#030b1a,#0a2a2c 55%,#0d3a2b) fixed}
+section{position:relative;background:none}
+section>*{position:relative;z-index:1}
+#fondo{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.estrella{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff3c4;animation:brillo 3s infinite alternate}
+.luna{position:absolute;top:13%;right:10%;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#f1d99a);box-shadow:0 0 40px #f8e8b8,0 0 110px #f8e8b877}
+#bosque{position:absolute;bottom:0;left:0;width:100%;height:32vh}
+#luces{position:fixed;z-index:29;top:56px;left:0;right:0;display:flex;justify-content:space-around;border-top:1px solid #e8c98266;pointer-events:none}
+#luces i{width:9px;height:14px;border-radius:50%;background:currentColor;box-shadow:0 0 14px 3px currentColor;animation:brillo 1.4s infinite alternate}
+@keyframes brillo{to{opacity:.25}}
+h1,h2{text-shadow:0 0 30px #e8c98255}
+h2::after{content:"❧ ✦ ☙";display:block;font-size:20px;color:var(--gold);letter-spacing:.5em;margin-top:18px}
+.btn{border-radius:40px;box-shadow:0 0 18px #e8c98233}
+.cuenta div,.regalo{border-radius:16px;backdrop-filter:blur(8px);box-shadow:inset 0 0 25px #e8c98218,0 12px 30px #0006}
+.regalo{border-top:6px solid #a83e4c}
+.regalo b{animation:flotar 3s ease-in-out infinite alternate}
+@keyframes flotar{to{transform:translateY(-9px) rotate(5deg)}}
+.sobre{position:relative;width:min(320px,80vw);height:200px;font-size:0;margin:20px;border:2px solid var(--gold);border-radius:8px;background:linear-gradient(32deg,#8d3040 49.5%,transparent 50%),linear-gradient(-32deg,#7a2836 49.5%,transparent 50%),#a84350}
+.sobre::before{content:"";position:absolute;inset:0;background:#bd5662;clip-path:polygon(0 0,100% 0,50% 62%)}
+.sobre::after{content:"✦";position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:58px;height:58px;line-height:58px;border-radius:50%;font-size:26px;color:#79313a;background:radial-gradient(circle at 35% 30%,#f8e3a8,#b88742)}
+.papel{border-radius:10px;outline:1px solid #b78c5d;outline-offset:-10px}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header><span>✧ Una Navidad para Nicky</span><div id="controles"></div></header>
+
+<main>
+<section>
+  <p class="kicker">Una pequeña sorpresa para Nicky</p>
+  <h1>Feliz Navidad,<span>Nicky</span></h1>
+  <p class="copy">Hay regalos que deberían estar debajo de tu árbol.</p>
+  <div class="cuenta">
+    <div><strong id="d">00</strong>DÍAS</div><div><strong id="h">00</strong>HORAS</div>
+    <div><strong id="m">00</strong>MIN</div><div><strong id="s">00</strong>SEG</div>
+  </div>
+  <p class="copy" id="aviso">Hasta que llegue el día más mágico del año.</p>
+  <a href="#dedicatoria"><button class="btn">Descubrir tu sorpresa ✧</button></a>
+</section>
+
+<section id="dedicatoria">
+  <p class="kicker">Un lugar hecho especialmente para ti</p>
+  <h2>Una Navidad<em>para recordar.</em></h2>
+  <p class="copy" id="dedicatoriaTexto"></p>
+  <div id="motivos" aria-live="polite"></div>
+  <button class="btn" id="otroMotivo">Algo que me encanta de ti ♡</button>
+  <a href="#carta"><button class="btn">Hay algo más para ti ✧</button></a>
+</section>
+
+<section id="carta">
+  <p class="kicker">Un mensaje guardado para ti</p>
+  <h2>Hay algo que<em>quiero decirte...</em></h2>
+  <button class="sobre" id="sobre" aria-label="Abrir la carta">💌</button>
+  <p class="kicker">Pulsa el sobre</p>
+</section>
+
+<section>
+  <p class="kicker">El contenido de la caja</p>
+  <h2>Tres regalos,<em>tres motivos.</em></h2>
+  <div class="regalos" id="regalos"></div>
+</section>
+
+<section>
+  <p class="kicker">Y antes de irte...</p>
+  <h2>Que tengas<em>una noche estupenda con los tuyos.</em></h2>
+  <p class="copy" id="finalTexto"></p>
+  <button class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">Volver a vivir la magia ↺</button>
+  <p class="kicker" style="font-size:8px;margin-top:50px">Hecho por Guille con mucho cariño </p>
+</section>
+</main>
+
+<div class="capa" id="capa" role="dialog" aria-modal="true">
+  <article class="papel">
+    <h3 id="titulo"></h3><p id="texto"></p><p id="firma"></p>
+    <button class="btn" id="cerrar">Cerrar ✧</button>
+  </article>
+</div>
+
+<script>
+// ===== ESCRIBE AQUÍ TUS TEXTOS (entre las comillas invertidas ` `) =====
+const PERSONAL = {
+  dedicatoria: `Nicky, entre tantas personas, hay algunas que merece la pena recordar.
+Tú eres una de ellas.`,
+  tituloCarta: `Querida Nicky...`,
+  carta: `Lo primero de todo, quiero aclararte que esto está rectificado, ya que al final no hice realidad este regalo. Me rayé y decidí no hacerlo. Pensé que me dirías cosas como: «Si no hiciste todo esto cuando estábamos bien, ¿para qué hacerlo ahora?», o cosas por el estilo.
+  Últimamente te había dicho muchas veces lo que pensaba: que sentía que te daba asco, hiciera lo que hiciera, y que incluso si te pidiera un vaso de agua, me lo rechazarías. Se me metieron muchas cosas en la cabeza y, al final, dejé todo esto preparado, pero sin llegar a enviártelo.
+  Además, en repetidas ocasiones me dijiste que no te enviara nada y, viendo la situación en la que estamos, decidí no hacerlo.
+  Aun así, quiero dejarte el mensaje original de lo que iba a ser esta sorpresa.
+
+  Hola, Nicky.
+Antes de seguir buscando en la caja, me gustaría que leyeras todo esto.
+Como puedes ver, y aunque me dijiste que no hiciera nada, he decidido enviarte mi primer regalo. Sé que durante todo el tiempo que hemos estado juntos te merecías muchos más detalles como este, igual que los que tuviste tú conmigo.
+Sé que llego años tarde para enviarte algo así. Sé que tampoco es la gran cosa, pero he hecho la página web con todo el cariño que he podido. La caja que tienes delante puede gustarte más o menos, pero espero que durante el viaje no se haya mezclado todo y hayas podido conservar su contenido tal y como lo preparé.
+En principio, solo deberías ver dulces. Si estás viendo algo más, espero que te hagas la tonta y lo dejes para cuando la página web te indique que puedes abrirlo.
+He querido hacer todo esto porque, aparte de que nunca lo había hecho, siempre se me quedó la espinita de que tú también te merecías recibir algún detalle por mi parte. Y, aunque ya te lo he dicho, llega años tarde y en una situación que no es la que me habría gustado.
+Aunque no sea una carta como a mí me gustaría escribirte, igualmente quiero expresarte lo que han significado para mí estos 4 años, 5 meses y 9 días.
+Desde aquel primer mensaje que me enviaste por Discord hasta el día de hoy, siempre he sentido que la vida tenía algo preparado para nosotros. Sé que, por circunstancias que los dos conocemos, nunca hemos llegado a estar como nos habría gustado durante todo este tiempo.
+Hemos estado genial, hemos estado mal, hemos pasado temporadas sin hablar e incluso he llegado a estar bloqueado, pero nunca hemos dejado de tener contacto. Al menos por mi parte, siempre he valorado poder seguir hablando contigo y haber podido verte crecer y convertirte en la persona que eres hoy.
+El otro día discutimos sobre todo lo que viviste en Internet y sobre si había sido una de las peores etapas de tu vida. Al menos, eso fue lo que entendí. A mí, de una manera u otra, me ha gustado haber podido formar parte de esa etapa, aunque las circunstancias podrían haber sido diferentes y quizá todo habría sido mucho mejor.
+Me ha encantado ver cómo fuimos cogiendo confianza, todas las cosas que hemos hecho, todas las veces que te hice rabiar y también todas aquellas en las que fui un cabrón contigo, te hice llorar y no supe darme cuenta de cómo podías tomarte las cosas. Yo tengo una manera de ser y tú otra, y muchas veces no supe entenderlo.
+Me arrepiento de muchísimas cosas. Sé que no he sido el mejor amigo, el mejor novio ni la mejor persona que podría haber sido contigo, pero nunca olvidaré cada rato que hemos compartido. Eso puedes tenerlo por seguro.
+En estas fechas siempre imaginaba muchas cosas. Son unas fechas que me gustan muchísimo y que, por unas circunstancias u otras, nunca he podido compartir contigo en algún lugar del mundo que nos hubiera gustado a los dos.
+Aunque ahora todo esto ya no cambie nada y las cosas se hayan ido apagando, quería que al menos tuvieras un último recuerdo bonito de mi parte. Sé que he cometido errores y que en ocasiones te he hecho daño, pero también espero que puedas recordar que hubo muchas cosas buenas y que no todo fue malo. Muchas veces fueron las circunstancias las que hicieron que las cosas fueran más difíciles de lo que nos habría gustado.
+Nicky, aunque todo esto haya terminado como ha terminado, hay algo que sí puedo asegurarte: cuando te decía que te quería, no era mentira. Has sido una de las personas a las que más he querido en mi vida y esta ha sido una de las situaciones más difíciles que me ha tocado vivir, especialmente por no haber podido estar a tu lado como me habría gustado, debido a mis complejos y a los prejuicios que había alrededor.
+Con todo esto no estoy diciendo que sea un adiós definitivo, como ocurrió con mi último mensaje, que tanto daño te hizo. Te pido disculpas de corazón por aquello. En aquel momento pensé que dejarte ir sería lo mejor para ti, porque no quería seguir haciéndote daño ni complicándote la vida.
+No quiero que esta carta te haga sentir que tienes que responder de ninguna manera. Simplemente quería compartir contigo todo esto y agradecerte lo que hemos vivido.
+En esta carta solamente puedo expresarte un pequeño porcentaje de todo lo que hemos compartido. La verdad es que se me han quedado muchísimas cosas por decir, pero tampoco quiero convertirla en una carta para recordar absolutamente todo el pasado ni para intentar arreglar el presente.
+Me gustaría que al menos tuvieras algo mío, ya que nunca te hice ningún detalle de este tipo. Y me da mucha pena pensarlo, porque sé que hubo momentos en los que te habría hecho ilusión recibir algo así de tu chico y nunca llegó. Lo siento de verdad, Nicky.
+Siempre tendré tus regalos cerca de mí y nunca los trataré como si no hubieran significado nada. Gracias por todo lo que hemos vivido y por haber formado parte de mi vida. Eres una de las mejores personas que he conocido y que espero conocer. Eres la mejor, como te he dicho unas 200.000 veces.
+Después de esta cartita un poco triste y de haberte contado todo lo que siento, me gustaría que empezaras a mirar la caja y siguieras las indicaciones de la página web, porque más adelante te iré contando cuáles son los regalos y los motivos por los que he elegido cada una de esas cosas.
+Y, aunque ya no sea un «te quiero» como los que solíamos decirnos, te quiero como persona y como amiga que eres. Nunca lo olvides.`,
+  firma: `Guille`,
+regalos: [
+  {
+    titulo: `Una caja llena de dulces`,
+    texto: `¡MUCHOS DULCESSSSS! Para que, cuando te pongas a estudiar o te vayas a la uni, tengas cositas para llevarte y no tengas que comprarte nada, como haces algunas veces. Espero que te gusten todos, porque los he elegido con mucho cuidado, pensando en cuáles podrían gustarte más.`,
+    icono: `🍬`
+  },
+  {
+    titulo: `Un pequeño capricho`,
+    texto: `Como te pregunté qué cosas te gustaban, poniendo como ejemplo si fuera para mi hermana o mi madre, me dijiste que no te gustaban mucho ese tipo de detalles y que esas cosas las dejabas olvidadas, como pulseras, pendientes y cosas por el estilo. Estuve buscando algo que encajara con tu estilo, pero tampoco terminaba de decidirme y no quería cagarla.
+
+Al final, después de un par de horas buscando entre nuestras conversaciones de Discord y WhatsApp, pensé que los productos que sueles utilizar pueden ir cambiando según la temporada o que quizá más adelante prefieras otros. Por eso, he decidido incluir un cheque regalo de hasta 100 € para que puedas gastarlo en lo que tú quieras. Aunque, viendo cómo estamos últimamente, no sé si te hará mucha ilusión aceptarlo, pero bueno, el detalle está ahí.`,
+    icono: `🎁`
+  },
+  {
+    titulo: `Una carta para ti`,
+    texto: `Y lo último, al final del paquete tienes un sobre pegado para que no se moviera por el camino. A lo mejor ahora no es lo mejor que podría regalarte, pero he decidido escribirte a mano la carta que has leído antes, ya que el otro día me dejaste caer que yo ni dos frases haría. Pues aquí la tienes, escrita a mano. ¡No te rías de mi letra, ¿vale?! Espero que te guste.`,
+    icono: `💌`
+  }
+],
+  final: `Feliz Navidad, espero que te haya gustado la sorpresa y aunque no haya sido como me hubiera gustado, te haya gustado esta forma diferente de hacer un regalo. Espero que pases una noche estupenda con los tuyos.`
+};
+
+const $ = id => document.getElementById(id);
+$("dedicatoriaTexto").textContent = PERSONAL.dedicatoria;
+$("finalTexto").textContent = PERSONAL.final;
+
+// Cuenta atrás
+const hoy = new Date();
+const pasada = hoy > new Date(hoy.getFullYear(), 11, 26);
+let meta = new Date(hoy.getFullYear() + (pasada ? 1 : 0), 11, 25);
+function contar(){
+  const t = Math.max(0, Math.floor((meta - new Date()) / 1000));
+  [["d", t/86400], ["h", t%86400/3600], ["m", t%3600/60], ["s", t%60]]
+    .forEach(([id, v]) => $(id).textContent = String(Math.floor(v)).padStart(2, "0"));
+  if(!t) $("aviso").textContent = "¡Hoy es Navidad!\nY no me gustaría que te quedases sin disfrutar de la magia de la Navidad.";
+}
+contar(); setInterval(contar, 1000);
+
+// Ventana de carta y regalos
+let escribiendo;
+function abrir(titulo, texto, firma){
+  $("titulo").textContent = titulo;
+  $("firma").textContent = firma;
+  clearInterval(escribiendo);
+  let i = 0;
+  $("texto").textContent = "";
+  escribiendo = setInterval(() => {
+    $("texto").textContent = texto.slice(0, ++i);
+    if(i >= texto.length) clearInterval(escribiendo);
+  }, 28);
+  $("capa").classList.add("ver");
+  document.body.classList.add("fijo");
+  $("cerrar").focus();
+}
+function cerrar(){
+  const eraRegalo3 = $("capa").classList.contains("ver") && $("titulo").textContent === PERSONAL.regalos[2].titulo;
+  const eraCarta = $("capa").classList.contains("ver") && $("titulo").textContent === PERSONAL.tituloCarta;
+  $("capa").classList.remove("ver");
+  document.body.classList.remove("fijo");
+  if(eraCarta) $("regalos").parentElement.scrollIntoView({behavior:"smooth"});
+  if(eraRegalo3) document.querySelector("main").lastElementChild.scrollIntoView({behavior:"smooth"});
+}
+$("cerrar").onclick = cerrar;
+addEventListener("keydown", e => { if(e.key === "Escape") cerrar(); });
+$("sobre").onclick = () => abrir(PERSONAL.tituloCarta, PERSONAL.carta, PERSONAL.firma);
+PERSONAL.regalos.forEach(r => {
+  const b = document.createElement("button");
+  b.className = "regalo";
+  b.innerHTML = "<b></b><span></span>Pulsa para abrir";
+  b.querySelector("b").textContent = r.icono;
+  b.querySelector("span").textContent = r.titulo;
+  b.onclick = () => { b.classList.add("abierto"); abrir(r.titulo, r.texto, ""); };
+  $("regalos").appendChild(b);
+});
+
+// Nieve
+const lienzo = $("snow"), c = lienzo.getContext("2d");
+let ancho, alto, copos, nevando = true, viento = 0;
+function medir(){
+  ancho = lienzo.width = innerWidth;
+  alto = lienzo.height = innerHeight;
+  copos = Array.from({length: Math.min(170, Math.round(ancho/6))}, () =>
+    ({x: Math.random()*ancho, y: Math.random()*alto, z: Math.random()}));
+}
+function nevar(t){
+  c.clearRect(0, 0, ancho, alto);
+  if(nevando) for(const f of copos){
+    f.y += .4 + f.z*1.3;
+    f.x = (f.x + Math.sin(t/900 + f.z*20)*.35 + viento*f.z + ancho) % ancho;
+    if(f.y > alto+5) f.y = -5;
+    c.fillStyle = `rgba(255,255,255,${.35 + f.z*.55})`;
+    c.beginPath(); c.arc(f.x, f.y, 1 + f.z*f.z*3, 0, 6.29); c.fill();
+  }
+  requestAnimationFrame(nevar);
+}
+medir(); requestAnimationFrame(nevar);
+addEventListener("resize", medir);
+addEventListener("pointermove", e => viento = (e.clientX/innerWidth - .5) * 1.4);
+
+// Botones de nieve y música
+function boton(texto, nombre, activo, accion){
+  const b = document.createElement("button");
+  b.className = "redondo"; b.textContent = texto;
+  b.setAttribute("aria-label", nombre);
+  b.setAttribute("aria-pressed", activo);
+  b.onclick = () => {
+    activo = !activo;
+    b.setAttribute("aria-pressed", activo);
+    accion(activo);
+  };
+  $("controles").appendChild(b);
+}
+
+// Música: tu archivo cancion.mp3, en la misma carpeta
+boton("❄", "Nieve", true, v => nevando = v);
+const cancion = new Audio("cancion.mp3");
+cancion.loop = true;
+boton("♪", "Música", false, v => v ? sonar() : cancion.pause());
+cancion.onerror = () => {
+  if(document.getElementById("sinCancion")) return;
+  const aviso = document.createElement("div");
+  aviso.id = "sinCancion";
+  aviso.textContent = "No encuentro cancion.mp3 en la carpeta de la página";
+  aviso.style.cssText = "position:fixed;z-index:80;bottom:20px;left:10%;right:10%;padding:12px;border-radius:10px;background:#f8e8b8;color:#14251c";
+  document.body.appendChild(aviso);
+  setTimeout(() => aviso.remove(), 6000);
+};
+const botonMusica = $("controles").lastChild;
+function sonar(){
+  if(cancion.error){ cancion.load(); }
+  cancion.play()
+    .then(() => botonMusica.setAttribute("aria-pressed", "true"))
+    .catch(() => botonMusica.setAttribute("aria-pressed", "false"));
+}
+botonMusica.onclick = () => {
+  if(cancion.paused) sonar();
+  else { cancion.pause(); botonMusica.setAttribute("aria-pressed", "false"); }
+};
+
+// Chispas al tocar
+addEventListener("pointerdown", e => {
+  for(let i = 0; i < 7; i++){
+    const s = document.createElement("span");
+    s.className = "chispa"; s.textContent = "✦";
+    s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px";
+    s.style.setProperty("--dx", (Math.random()*90 - 45) + "px");
+    s.style.setProperty("--dy", (Math.random()*90 - 45) + "px");
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 800);
+  }
+});
+</script>
+
+<div id="fondo" aria-hidden="true"><div class="luna"></div><svg id="bosque" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice"></svg></div>
+<div id="luces" aria-hidden="true"></div>
+<script>
+for(let i=0;i<80;i++){
+  const e=document.createElement("i");e.className="estrella";
+  e.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*70}%;animation-delay:${Math.random()*3}s`;
+  document.getElementById("fondo").appendChild(e);
+}
+for(let i=0;i<18;i++){
+  const l=document.createElement("i");
+  l.style.cssText=`color:${["#ff6b6b","#ffd76a","#7ee0a0","#7ec8ff"][i%4]};animation-delay:${i%3*.4}s`;
+  document.getElementById("luces").appendChild(l);
+}
+let pinos="";
+for(let x=0;x<=1000;x+=45){
+  const a=90+Math.random()*130, y=290-a;
+  pinos+=`<path fill="${x%90?"#0b3527":"#062219"}" d="M${x} ${y}l28 ${a*.4}h-12l26 ${a*.35}h-13l28 ${a*.35}h-114l28-${a*.35}h-13l26-${a*.35}h-12z"/>`;
+}
+document.getElementById("bosque").innerHTML=pinos+'<path fill="#e8f1f5" d="M0 265Q250 235 500 268T1000 258V300H0z"/>';
+</script>
+
+<div id="bloqueo">
+  <div style="font-size:60px">🔒🎁</div>
+  <h2>Todavía no,<em>Nicky...</em></h2>
+  <p class="copy" id="espera">Tu sorpresa se abre el 25 a las 00:00.</p>
+  <div class="cuenta" id="falta">
+    <div><strong id="bd">00</strong>DÍAS</div><div><strong id="bh">00</strong>HORAS</div>
+    <div><strong id="bm">00</strong>MIN</div><div><strong id="bs">00</strong>SEG</div>
+  </div>
+  <button class="btn" id="entrar" hidden>Abrir mi regalo ✧</button>
+</div>
+<style>
+#bloqueo{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow:auto;background:radial-gradient(circle at 50% 40%,#1a4d39,#030b1a 80%)}
+#bloqueo[hidden],#entrar[hidden]{display:none}
+</style>
+<script>
+(() => {
+  const apertura = new Date(2026, 11, 25, 0, 0, 0);
+  const prueba = false
+  const partes = [document.querySelector("main"), document.querySelector("header")];
+  partes.forEach(x => { x.inert = true; x.style.visibility = "hidden"; });
+  document.body.classList.add("fijo");
+  let reloj;
+  function revisar(){
+    const t = Math.ceil((apertura - new Date()) / 1000);
+    if(t > 0 && !prueba){
+      [["bd", t/86400], ["bh", t%86400/3600], ["bm", t%3600/60], ["bs", t%60]]
+        .forEach(([id, v]) => $(id).textContent = String(Math.floor(v)).padStart(2, "0"));
+      return;
+    }
+    clearInterval(reloj);
+    $("falta").style.display = "none";
+    $("espera").textContent = "Ya es el momento.";
+    $("entrar").hidden = false;
+  }
+  reloj = setInterval(revisar, 1000);
+  revisar();
+  $("entrar").onclick = () => {
+    $("bloqueo").hidden = true;
+    partes.forEach(x => { x.inert = false; x.style.visibility = ""; });
+    document.body.classList.remove("fijo");
+    scrollTo(0, 0);
+    sonar();
+  };
+})();
+</script>
+
+<!-- INICIO PISTA DE BOTONES -->
+<div id="pista" aria-hidden="true">
+  <b style="right:29px">↑</b>
+  <p>Pronto, en tu carta,<br>podrás activar la música ♪</p>
+</div>
+<style>
+#pista{position:fixed;z-index:55;top:56px;right:0;width:100%;height:80px;pointer-events:none;color:#f8e8b8;opacity:.85}
+#pista b{position:absolute;top:0;font:22px sans-serif;animation:senalar 1.4s ease-in-out infinite alternate}
+#pista p{position:absolute;top:24px;right:18px;margin:0;text-align:right;font:italic 17px 'Cormorant Garamond',Georgia,serif}
+@keyframes senalar{to{transform:translateY(6px)}}
+</style>
+<script>
+(() => {
+  const cabecera = document.querySelector("header");
+  const musica = $("controles").lastChild;
+  cabecera.inert = false;
+  cabecera.style.visibility = "";
+  cabecera.style.zIndex = 55;
+  musica.disabled = true;
+  musica.style.opacity = .5;
+  $("entrar").addEventListener("click", () => {
+    $("pista").remove();
+    cabecera.style.zIndex = "";
+    musica.disabled = false;
+    musica.style.opacity = "";
+  });
+})();
+</script>
+<!-- FIN PISTA DE BOTONES -->
+<!-- INICIO BAJADA MÁGICA -->
+<script>
+(() => {
+  let animacion;
+  const raiz = document.documentElement;
+  const estrella = document.createElement("div");
+  estrella.textContent = "✦";
+  estrella.style.cssText = "position:fixed;z-index:65;font-size:38px;color:#ffe7a4;text-shadow:0 0 18px #ffe7a4,0 0 40px #e8c982;pointer-events:none;display:none";
+  document.body.appendChild(estrella);
+
+  function parar(){
+    cancelAnimationFrame(animacion);
+    estrella.style.display = "none";
+    raiz.style.scrollBehavior = "";
+  }
+  function viajar(destino){
+    parar();
+    const inicio = window.scrollY, salida = performance.now();
+    let ultima = 0;
+    raiz.style.scrollBehavior = "auto";
+    estrella.style.display = "block";
+    function paso(ahora){
+      const p = Math.min(1, (ahora - salida) / 2400);
+      const suave = p < .5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3)/2;
+      window.scrollTo(0, inicio + (destino - inicio)*suave);
+      const x = innerWidth/2 + Math.sin(p*Math.PI*4) * innerWidth*.28;
+      const y = innerHeight * (destino > inicio ? .1 + p*.8 : .9 - p*.8);
+      estrella.style.left = x + "px";
+      estrella.style.top = y + "px";
+      estrella.style.transform = `rotate(${p*720}deg)`;
+      if(ahora - ultima > 45){
+        ultima = ahora;
+        const s = document.createElement("span");
+        s.className = "chispa"; s.textContent = "✦";
+        s.style.left = x + "px"; s.style.top = y + "px";
+        s.style.setProperty("--dx", (Math.random()*60 - 30) + "px");
+        s.style.setProperty("--dy", (Math.random()*60 - 10) + "px");
+        document.body.appendChild(s);
+        setTimeout(() => s.remove(), 800);
+      }
+      if(p < 1) animacion = requestAnimationFrame(paso);
+      else parar();
+    }
+    animacion = requestAnimationFrame(paso);
+  }
+  const posicion = el => el.getBoundingClientRect().top + window.scrollY;
+
+  // Botones que bajan
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    viajar(posicion(document.querySelector(a.getAttribute("href"))));
+  }));
+  // Al cerrar la carta, hacia los regalos
+  const regalos = document.getElementById("regalos").parentElement;
+  regalos.scrollIntoView = () => viajar(posicion(regalos));
+  // Volver a vivir la magia
+  document.querySelectorAll('button[onclick*="scrollTo"]').forEach(b => b.onclick = () => viajar(0));
+  // Si la persona mueve la página, se detiene
+  addEventListener("wheel", parar, {passive:true});
+  addEventListener("touchstart", parar, {passive:true});
+})();
+</script>
+<!-- FIN BAJADA MÁGICA -->
+<!-- INICIO GRAN FINAL -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+#gf{position:fixed;inset:0;z-index:80;overflow:hidden;background:linear-gradient(#01040d,#0b1430 60%,#2a1a2e);opacity:0;transition:opacity 2s}
+#gf canvas{position:absolute;inset:0;width:100%;height:100%}
+#gf p{position:absolute;left:24px;right:24px;top:50%;translate:0 -50%;max-width:620px;margin:auto;font:400 clamp(42px,10vw,68px)/1.3 'Great Vibes',cursive;color:#fff6e5;text-shadow:0 0 20px #000,0 0 30px #e8a95f66;opacity:0;filter:blur(12px);transform:translateY(20px);transition:all 1.4s}
+#gf p.abajo{top:63%}
+#gf p.ver{opacity:1;filter:blur(0);transform:none}
+#gf .btn{position:absolute;bottom:5%;left:50%;translate:-50% 0;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 2s}
+#gf .btn.ver{opacity:1;pointer-events:auto}
+</style>
+<script>
+(() => {
+  const capa = document.getElementById("capa");
+  let hecho = false;
+  new MutationObserver(() => {
+    const regalos = [...document.querySelectorAll(".regalo")];
+    if(hecho || capa.classList.contains("ver") || !regalos.every(r => r.classList.contains("abierto"))) return;
+    hecho = true;
+    granFinal();
+  }).observe(capa, {attributes:true, attributeFilter:["class"]});
+
+  function granFinal(){
+    const frases = [
+      "Feliz Navidad, Nicky.",
+      "Esta dedicatoria está terminando.",
+      "Lo siento mucho por todo y no haber hecho esta sorpresa mejor de como me hubiera gustado.",
+      "Te mereces lo mejor de la vida.",
+      "Y siempre serás la mejor persona que he conocido y siempre serás mi corazon naranja. 🧡 "
+    ];
+    const escena = document.createElement("div");
+    escena.id = "gf";
+    escena.innerHTML = '<canvas></canvas><p aria-live="polite"></p><button class="btn">Continuar ✧</button>';
+    document.body.appendChild(escena);
+    document.body.classList.add("fijo");
+    requestAnimationFrame(() => escena.style.opacity = 1);
+
+    const texto = escena.querySelector("p"), seguir = escena.querySelector("button");
+    const lienzo = escena.querySelector("canvas"), g = lienzo.getContext("2d");
+    const ancho = innerWidth, alto = innerHeight, d = Math.min(devicePixelRatio || 1, 2);
+    lienzo.width = ancho*d; lienzo.height = alto*d; g.scale(d, d);
+    const azar = (a, b) => a + Math.random()*(b - a);
+    const esperas = [];
+    let viva = true, corazon = 0;
+
+    // Frases de una en una
+    frases.forEach((frase, n) => {
+      esperas.push(setTimeout(() => { texto.textContent = frase; texto.classList.toggle("abajo", n === frases.length - 1); texto.classList.add("ver"); }, 1500 + n*4600));
+      if(n < frases.length - 1)
+        esperas.push(setTimeout(() => texto.classList.remove("ver"), 1500 + n*4600 + 3200));
+    });
+    const ultima = 1500 + (frases.length - 1)*4600;
+    esperas.push(setTimeout(() => corazon = performance.now(), ultima + 800));
+    esperas.push(setTimeout(() => seguir.classList.add("ver"), ultima + 5000));
+
+    const estrellas = Array.from({length:140}, () => ({x:azar(0,ancho), y:azar(0,alto), r:azar(.4,1.6), f:azar(0,6)}));
+    const farolillos = Array.from({length:22}, () => ({x:azar(0,ancho), y:azar(alto*.3,alto*1.8), z:azar(.35,1), f:azar(0,6)}));
+    const escala = Math.min(ancho/42, alto/75);
+    const puntos = Array.from({length:520}, (_, i) => {
+      const a = i/520*6.283, k = i%3 ? Math.sqrt(Math.random()) : 1;
+      return {
+        x:azar(0,ancho), y:azar(0,alto), f:azar(0,6),
+        dx:16*Math.sin(a)**3*k,
+        dy:-(13*Math.cos(a) - 5*Math.cos(2*a) - 2*Math.cos(3*a) - Math.cos(4*a))*k
+      };
+    });
+
+    function luz(x, y, r, color){
+      g.fillStyle = color;
+      g.beginPath(); g.arc(x, y, r, 0, 6.29); g.fill();
+    }
+    function pintar(t){
+      if(!viva) return;
+      g.clearRect(0, 0, ancho, alto);
+      for(const e of estrellas) luz(e.x, e.y, e.r, `rgba(255,244,214,${.4 + Math.sin(t/600 + e.f)*.3})`);
+
+      // Farolillos que suben
+      for(const f of farolillos){
+        f.y -= .3 + f.z*.8;
+        const x = f.x + Math.sin(t/1400 + f.f)*18, w = 26*f.z, h = 34*f.z;
+        if(f.y < -60){ f.y = alto + azar(40,200); f.x = azar(0,ancho); }
+        g.shadowColor = "#ff9a3c"; g.shadowBlur = 30*f.z;
+        g.fillStyle = `rgba(255,160,70,${.3 + f.z*.5})`;
+        g.beginPath();
+        g.moveTo(x - w*.4, f.y + h/2);
+        g.bezierCurveTo(x - w*.8, f.y - h*.7, x + w*.8, f.y - h*.7, x + w*.4, f.y + h/2);
+        g.fill();
+        luz(x, f.y + h*.3, 3*f.z, "#fff0b0");
+        g.shadowBlur = 0;
+      }
+
+      // Corazón naranja que se forma y late
+      if(corazon){
+        const p = Math.min(1, (t - corazon)/3500), suave = 1 - Math.pow(1 - p, 3);
+        const latido = 1 + Math.max(0, Math.sin(t/260))**6 * .07 * p;
+        for(const q of puntos){
+          const x = q.x + (ancho/2 + q.dx*escala*latido - q.x)*suave;
+          const y = q.y + (alto*.33 + q.dy*escala*latido - q.y)*suave;
+          luz(x, y, 1.7 + Math.sin(t/300 + q.f)*.7, `rgba(255,${135 + (q.f*14|0)},40,${.35 + p*.65})`);
+        }
+      }
+      requestAnimationFrame(pintar);
+    }
+    requestAnimationFrame(pintar);
+
+    seguir.onclick = () => {
+      esperas.forEach(clearTimeout);
+      const despedida = document.getElementById("finalTexto").parentElement;
+      document.body.classList.remove("fijo");
+      document.documentElement.style.scrollBehavior = "auto";
+      window.scrollTo(0, despedida.getBoundingClientRect().top + window.scrollY);
+      document.documentElement.style.scrollBehavior = "";
+      escena.style.opacity = 0;
+      setTimeout(() => { viva = false; escena.remove(); }, 2000);
+    };
+  }
+})();
+</script>
+<!-- FIN GRAN FINAL -->
+
+<!-- INICIO MOTIVOS -->
+<style>
+#motivos{display:flex;flex-direction:column;gap:14px;width:min(440px,100%);margin-top:14px}
+.motivo{position:relative;padding:18px 48px;border-radius:18px;background:linear-gradient(135deg,#fff6e5,#f8e2b0);color:#873644;font:italic 22px/1.35 var(--serif);box-shadow:0 10px 28px #0007,0 0 22px #e8c98255;animation:entrar .9s cubic-bezier(.2,1.5,.4,1) both}
+.motivo::before,.motivo::after{content:"♥";position:absolute;top:50%;translate:0 -50%;font-style:normal;animation:latido 1.2s ease-in-out infinite alternate}
+.motivo::before{left:18px}
+.motivo::after{right:18px}
+.motivo:nth-child(odd){rotate:-1.5deg}
+.motivo:nth-child(even){rotate:1.5deg}
+@keyframes entrar{from{opacity:0;transform:translateY(30px) scale(.6)}}
+@keyframes latido{to{scale:1.35}}
+</style>
+<script>
+(() => {
+  // CAMBIA AQUÍ LOS MOTIVOS
+  const motivos = [
+  "La perspectiva que tienes de la vida y la persona en la que te has convertido.",
+  "La madurez con la que has sabido afrontar las cosas.",
+  "Tu sentido del humor, esa forma tan tuya de ser, la personalidad que tienes y lo mucho que te diferencia."
+  ];
+  let i = 0;
+  $("otroMotivo").onclick = function(){
+    const tarjeta = document.createElement("div");
+    tarjeta.className = "motivo";
+    tarjeta.textContent = motivos[i++];
+    $("motivos").appendChild(tarjeta);
+    if(i === motivos.length) this.remove();
+  };
+})();
+</script>
+<!-- FIN MOTIVOS -->
+<!-- INICIO TRANSICIÓN -->
+<style>
+#telon{position:fixed;inset:0;z-index:90;overflow:hidden}
+#telon i{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#5e1826 0,#9b3345 28px,#5e1826 56px);box-shadow:0 0 50px #000;transition:transform 1.6s cubic-bezier(.7,0,.25,1)}
+#telon i:first-child{left:0;transform:translateX(-102%);border-right:4px solid #e8c982}
+#telon i:nth-child(2){right:0;transform:translateX(102%);border-left:4px solid #e8c982}
+#telon.cerrado i{transform:none}
+#telon div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#f8e8b8;font:300 clamp(36px,9vw,66px)/1.2 var(--serif);text-shadow:0 0 25px #e8c982,0 3px 8px #000;opacity:0;transform:scale(.7);transition:opacity .9s,transform 1.4s cubic-bezier(.2,1.4,.4,1)}
+#telon div b{font-size:90px;font-weight:300;animation:girar 6s linear infinite}
+#telon.mensaje div{opacity:1;transform:none}
+@keyframes girar{to{rotate:360deg}}
+</style>
+<script>
+(() => {
+  const entrar = document.getElementById("entrar");
+  const abrirPagina = entrar.onclick;
+  entrar.onclick = () => {
+    entrar.disabled = true;
+    sonar(); // la música empieza con el toque
+    const telon = document.createElement("div");
+    telon.id = "telon";
+    telon.innerHTML = "<i></i><i></i><div><b>✦</b>Nicky,<br>este es tu regalo.</div>";
+    document.body.appendChild(telon);
+
+    const luego = (ms, f) => setTimeout(f, ms);
+    luego(50, () => telon.classList.add("cerrado"));
+    luego(1500, () => telon.classList.add("mensaje"));
+    luego(1700, abrirPagina);
+    luego(4300, () => telon.classList.remove("mensaje"));
+    luego(5000, () => { telon.classList.remove("cerrado"); estallido(); });
+    luego(7000, () => telon.remove());
+  };
+
+  function estallido(){
+    for(let i = 0; i < 60; i++){
+      const s = document.createElement("span");
+      s.className = "chispa";
+      s.textContent = i % 5 ? "✦" : "🧡";
+      s.style.cssText = `left:50%;top:50%;z-index:95;font-size:${12 + Math.random()*22}px;animation-duration:${1.2 + Math.random()}s`;
+      s.style.setProperty("--dx", (Math.random()-.5)*innerWidth + "px");
+      s.style.setProperty("--dy", (Math.random()-.5)*innerHeight + "px");
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 2300);
+    }
+  }
+})();
+</script>
+</body>
+</html>

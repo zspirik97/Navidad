@@ -1,0 +1,48 @@
+<!-- INICIO TRANSICIÓN -->
+<style>
+#telon{position:fixed;inset:0;z-index:90;overflow:hidden}
+#telon i{position:absolute;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#5e1826 0,#9b3345 28px,#5e1826 56px);box-shadow:0 0 50px #000;transition:transform 1.6s cubic-bezier(.7,0,.25,1)}
+#telon i:first-child{left:0;transform:translateX(-102%);border-right:4px solid #e8c982}
+#telon i:nth-child(2){right:0;transform:translateX(102%);border-left:4px solid #e8c982}
+#telon.cerrado i{transform:none}
+#telon div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;color:#f8e8b8;font:300 clamp(36px,9vw,66px)/1.2 var(--serif);text-shadow:0 0 25px #e8c982,0 3px 8px #000;opacity:0;transform:scale(.7);transition:opacity .9s,transform 1.4s cubic-bezier(.2,1.4,.4,1)}
+#telon div b{font-size:90px;font-weight:300;animation:girar 6s linear infinite}
+#telon.mensaje div{opacity:1;transform:none}
+@keyframes girar{to{rotate:360deg}}
+</style>
+<script>
+(() => {
+  const entrar = document.getElementById("entrar");
+  const abrirPagina = entrar.onclick;
+  entrar.onclick = () => {
+    entrar.disabled = true;
+    sonar(); // la música empieza con el toque
+    const telon = document.createElement("div");
+    telon.id = "telon";
+    telon.innerHTML = "<i></i><i></i><div><b>✦</b>Nicky,<br>este es tu regalo.</div>";
+    document.body.appendChild(telon);
+
+    const luego = (ms, f) => setTimeout(f, ms);
+    luego(50, () => telon.classList.add("cerrado"));
+    luego(1500, () => telon.classList.add("mensaje"));
+    luego(1700, abrirPagina);
+    luego(4300, () => telon.classList.remove("mensaje"));
+    luego(5000, () => { telon.classList.remove("cerrado"); estallido(); });
+    luego(7000, () => telon.remove());
+  };
+
+  function estallido(){
+    for(let i = 0; i < 60; i++){
+      const s = document.createElement("span");
+      s.className = "chispa";
+      s.textContent = i % 5 ? "✦" : "🧡";
+      s.style.cssText = `left:50%;top:50%;z-index:95;font-size:${12 + Math.random()*22}px;animation-duration:${1.2 + Math.random()}s`;
+      s.style.setProperty("--dx", (Math.random()-.5)*innerWidth + "px");
+      s.style.setProperty("--dy", (Math.random()-.5)*innerHeight + "px");
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 2300);
+    }
+  }
+})();
+</script>
+<!-- FIN TRANSICIÓN -->

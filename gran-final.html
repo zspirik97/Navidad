@@ -1,0 +1,118 @@
+<!-- INICIO GRAN FINAL -->
+<style>
+#gf{position:fixed;inset:0;z-index:80;overflow:hidden;background:linear-gradient(#01040d,#0b1430 60%,#2a1a2e);opacity:0;transition:opacity 2s}
+#gf canvas{position:absolute;inset:0;width:100%;height:100%}
+#gf p{position:absolute;left:24px;right:24px;top:50%;translate:0 -50%;max-width:620px;margin:auto;font:300 clamp(30px,7vw,48px)/1.3 var(--serif);color:#fff6e5;text-shadow:0 0 20px #000,0 0 30px #e8a95f66;opacity:0;filter:blur(12px);transform:translateY(20px);transition:all 1.4s}
+#gf p.abajo{top:63%}
+#gf p.ver{opacity:1;filter:blur(0);transform:none}
+#gf .btn{position:absolute;bottom:5%;left:50%;translate:-50% 0;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 2s}
+#gf .btn.ver{opacity:1;pointer-events:auto}
+</style>
+<script>
+(() => {
+  const capa = document.getElementById("capa");
+  let hecho = false;
+  new MutationObserver(() => {
+    const regalos = [...document.querySelectorAll(".regalo")];
+    if(hecho || capa.classList.contains("ver") || !regalos.every(r => r.classList.contains("abierto"))) return;
+    hecho = true;
+    granFinal();
+  }).observe(capa, {attributes:true, attributeFilter:["class"]});
+
+  function granFinal(){
+    const frases = [
+      "Feliz Navidad, Nicky.",
+      "Esta dedicatoria está terminando.",
+      "Lo siento mucho por todo y no haber hecho esta sorpresa mejor de como me hubiera gustado.",
+      "Te mereces lo mejor de la vida.",
+      "Y siempre serás la mejor persona que he conocido y siempre serás mi corazon naranja. 🧡 "
+    ];
+    const escena = document.createElement("div");
+    escena.id = "gf";
+    escena.innerHTML = '<canvas></canvas><p aria-live="polite"></p><button class="btn">Continuar ✧</button>';
+    document.body.appendChild(escena);
+    document.body.classList.add("fijo");
+    requestAnimationFrame(() => escena.style.opacity = 1);
+
+    const texto = escena.querySelector("p"), seguir = escena.querySelector("button");
+    const lienzo = escena.querySelector("canvas"), g = lienzo.getContext("2d");
+    const ancho = innerWidth, alto = innerHeight, d = Math.min(devicePixelRatio || 1, 2);
+    lienzo.width = ancho*d; lienzo.height = alto*d; g.scale(d, d);
+    const azar = (a, b) => a + Math.random()*(b - a);
+    const esperas = [];
+    let viva = true, corazon = 0;
+
+    // Frases de una en una
+    frases.forEach((frase, n) => {
+      esperas.push(setTimeout(() => { texto.textContent = frase; texto.classList.toggle("abajo", n === frases.length - 1); texto.classList.add("ver"); }, 1500 + n*4600));
+      if(n < frases.length - 1)
+        esperas.push(setTimeout(() => texto.classList.remove("ver"), 1500 + n*4600 + 3200));
+    });
+    const ultima = 1500 + (frases.length - 1)*4600;
+    esperas.push(setTimeout(() => corazon = performance.now(), ultima + 800));
+    esperas.push(setTimeout(() => seguir.classList.add("ver"), ultima + 5000));
+
+    const estrellas = Array.from({length:140}, () => ({x:azar(0,ancho), y:azar(0,alto), r:azar(.4,1.6), f:azar(0,6)}));
+    const farolillos = Array.from({length:22}, () => ({x:azar(0,ancho), y:azar(alto*.3,alto*1.8), z:azar(.35,1), f:azar(0,6)}));
+    const escala = Math.min(ancho/42, alto/75);
+    const puntos = Array.from({length:520}, (_, i) => {
+      const a = i/520*6.283, k = i%3 ? Math.sqrt(Math.random()) : 1;
+      return {
+        x:azar(0,ancho), y:azar(0,alto), f:azar(0,6),
+        dx:16*Math.sin(a)**3*k,
+        dy:-(13*Math.cos(a) - 5*Math.cos(2*a) - 2*Math.cos(3*a) - Math.cos(4*a))*k
+      };
+    });
+
+    function luz(x, y, r, color){
+      g.fillStyle = color;
+      g.beginPath(); g.arc(x, y, r, 0, 6.29); g.fill();
+    }
+    function pintar(t){
+      if(!viva) return;
+      g.clearRect(0, 0, ancho, alto);
+      for(const e of estrellas) luz(e.x, e.y, e.r, `rgba(255,244,214,${.4 + Math.sin(t/600 + e.f)*.3})`);
+
+      // Farolillos que suben
+      for(const f of farolillos){
+        f.y -= .3 + f.z*.8;
+        const x = f.x + Math.sin(t/1400 + f.f)*18, w = 26*f.z, h = 34*f.z;
+        if(f.y < -60){ f.y = alto + azar(40,200); f.x = azar(0,ancho); }
+        g.shadowColor = "#ff9a3c"; g.shadowBlur = 30*f.z;
+        g.fillStyle = `rgba(255,160,70,${.3 + f.z*.5})`;
+        g.beginPath();
+        g.moveTo(x - w*.4, f.y + h/2);
+        g.bezierCurveTo(x - w*.8, f.y - h*.7, x + w*.8, f.y - h*.7, x + w*.4, f.y + h/2);
+        g.fill();
+        luz(x, f.y + h*.3, 3*f.z, "#fff0b0");
+        g.shadowBlur = 0;
+      }
+
+      // Corazón naranja que se forma y late
+      if(corazon){
+        const p = Math.min(1, (t - corazon)/3500), suave = 1 - Math.pow(1 - p, 3);
+        const latido = 1 + Math.max(0, Math.sin(t/260))**6 * .07 * p;
+        for(const q of puntos){
+          const x = q.x + (ancho/2 + q.dx*escala*latido - q.x)*suave;
+          const y = q.y + (alto*.33 + q.dy*escala*latido - q.y)*suave;
+          luz(x, y, 1.7 + Math.sin(t/300 + q.f)*.7, `rgba(255,${135 + (q.f*14|0)},40,${.35 + p*.65})`);
+        }
+      }
+      requestAnimationFrame(pintar);
+    }
+    requestAnimationFrame(pintar);
+
+    seguir.onclick = () => {
+      esperas.forEach(clearTimeout);
+      const despedida = document.getElementById("finalTexto").parentElement;
+      document.body.classList.remove("fijo");
+      document.documentElement.style.scrollBehavior = "auto";
+      window.scrollTo(0, despedida.getBoundingClientRect().top + window.scrollY);
+      document.documentElement.style.scrollBehavior = "";
+      escena.style.opacity = 0;
+      setTimeout(() => { viva = false; escena.remove(); }, 2000);
+    };
+  }
+})();
+</script>
+<!-- FIN GRAN FINAL -->
